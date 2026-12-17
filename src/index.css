@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fg-bg: #F7F6F3;
+    --fg-surface: #FFFFFF;
+    --fg-surface-alt: #EFECE6;
+    --fg-charcoal: #161618;
+    --fg-charcoal-muted: #4E4E54;
+    --fg-border: #DCD8CE;
+    --fg-accent: #D48B28;
+    --fg-accent-hover: #BF791B;
+    --fg-accent-active: #A66612;
+    --fg-accent-ink: #9A5B0E;
+    --fg-radius: 8px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F6F3;
+    color: #161618;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F7F6F3;
+    color: #161618;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color: #161618;
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Strictly enforced 3-tier typographic scale (16px, 24px, 48px) */
+.fg-text-display {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fg-text-heading {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.fg-text-body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Scroll reveal animation using compositor-only transform + opacity */
+.fg-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fg-reveal.fg-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fg-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

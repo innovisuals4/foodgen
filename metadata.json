@@ -1,0 +1,6 @@
+{
+  "name": "FOODGEN — The Personal AI Chef",
+  "description": "FoodGen brings AI-powered cooking directly into your kitchen. Manage ingredients, discover recipes, track missing items, and control your FoodGen cooking machine through your AI subscription.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
